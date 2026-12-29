@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<title>個人作品集</title>
+<meta name="claude:search" content="個人作品集網站，介紹互動式 3D 衛教網頁、Spring Boot 後端、診所地圖與收據工具等作品。分成首頁、作品列表、作品內頁、專長、系統架構、程式、學習紀錄和關於我幾頁，可以看截圖、分層架構圖並打開線上版。白底灰階配深藍色，首頁有一顆 3D 眼球剖面。也可稱為 portfolio 或求職作品網站。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用 AI 協作完成的網頁與後端作品集：雲端部署、Spring Boot 後端、資料處理、AI 串接與 3D 衛教網站。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <nav class="wrap" aria-label="主選單">
+    <a class="me" href="#home" data-f="name" data-label="名字">作品集</a>
+    <a href="#work">作品</a><a href="#skill">專長</a><a href="#system">系統架構</a><a href="#study">學習</a><a href="#about">關於我</a>
+  </nav>
+</header>
+
+<!-- 每個 class="view" 是一頁，網址 # 後面的名稱對應 id，一次只顯示一頁（切換寫在 main.js） -->
+<main id="main">
+<section class="view hero" id="home" data-title="首頁">
+  <div class="wrap">
+    <div class="say">
+      <h1><span>用 AI 協作，</span><span>把需求做成</span><span>能上線的系統</span></h1>
+      <p>作品包含雲端部署、前後端、資料處理和 AI 串接。程式由 Claude 撰寫，我負責需求、決策、上線設定和驗收。</p>
+      <p class="acts"><a class="btn" href="#work">看作品</a><a class="btn line" href="#skill">看專長</a></p>
+    </div>
+    <figure>
+      <img src="img/eye.webp" width="1158" height="797" alt="3D 眼球剖面：左側是角膜與水晶體，右側是紅藍血管與視神經，中間的黃線標出血管停住的位置">
+      <figcaption><span class="a">血管停在這裡</span><span class="b">視神經</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="view" id="work" data-title="作品">
+  <div class="wrap">
+    <h1>作品</h1>
+    <ul class="list">
+      <li><a href="#work-azure"><img src="img/azure.webp" width="1200" height="750" alt=""><h2>雲端部署紀錄</h2><p>把後端和資料庫架上 Azure 免費方案</p><small>Azure SQL、App Service、GitHub Actions</small></a></li>
+      <li><a href="#work-api"><img src="img/admin.webp" width="1200" height="750" alt=""><h2>衛教內容後端與管理後台</h2><p>家長投稿，管理員審核後才公開</p><small>Java 21、Spring Boot、Azure SQL</small></a></li>
+      <li><a href="#work-clinic"><img src="img/clinic.webp" width="1100" height="790" alt=""><h2>台灣健保診所地圖</h2><p>找最近的診所，依科別和時段篩選</p><small>Python、Streamlit、pandas</small></a></li>
+      <li><a href="#work-receipt"><img src="img/receipt.webp" width="730" height="525" alt=""><h2>捐款收據工具</h2><p>檢查名單，一次產生整批收據 PDF</p><small>Java 21、Spring Boot、JavaScript</small></a></li>
+      <li><a href="#work-age"><img src="img/assistant.webp" width="980" height="545" alt=""><h2>早產兒矯正年齡助理</h2><p>輸入出生日期和週數，算出矯正年齡，也做了衛教資料檢索</p><small>Claude API、BM25 檢索、Spring Boot</small></a></li>
+      <li><a href="#work-site"><img src="img/baby.webp" width="509" height="952" alt=""><h2>寶寶症狀 3D 圖解</h2><p>點寶寶身上的部位，查常見症狀與居家照護</p><small>JavaScript、Three.js、Leaflet、Vite</small></a></li>
+      <li><a href="#work-eye"><img src="img/rop.webp" width="1200" height="626" alt=""><h2>ROP 3D 眼球模型</h2><p>用可以旋轉的眼球說明早產兒視網膜病變</p><small>Three.js、JavaScript</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="view item" id="work-site" data-title="寶寶症狀 3D 圖解" data-nav="work">
+  <div class="wrap">
+    <p class="crumb"><a href="#work">作品</a><span aria-hidden="true">／</span>寶寶症狀 3D 圖解</p>
+    <div class="intro">
+      <div>
+        <h1>寶寶症狀 3D 圖解</h1>
+        <p class="lead">給新手爸媽與早產兒家庭的衛教網站。點寶寶身上的部位，就能看到常見症狀、可能的徵兆和居家照護。</p>
+        <ul>
+          <li>3D 寶寶用基本形狀拼成，可以點選部位，也能和早產兒並排比較</li>
+          <li>餵食、尿布與生長紀錄只存在使用者的瀏覽器，可以匯出備份</li>
+          <li>選縣市就能看補助試算和公共托育地圖，共 530 筆據點、22 縣市</li>
+        </ul>
+        <dl>
+          <div><dt>技術</dt><dd>JavaScript、Three.js、Leaflet、Vite</dd></div>
+          <div><dt>程式撰寫</dt><dd>Claude（AI）</dd></div>
+          <div data-row><dt>我負責</dt><dd data-f="roleSite" data-label="你在這個網站做了哪些部分"></dd></div>
+        </dl>
+        <p class="acts"><a class="btn" href="https://zyl666777.github.io/baby_system/">打開網站</a><a class="btn line" href="https://github.com/zyl666777/baby_system">看程式碼</a></p>
+      </div>
+      <img class="baby" src="img/baby.webp" width="509" height="952" alt="坐著的 3D 寶寶模型">
+    </div>
+    <h2>這件作品的架構</h2>
+      <ol class="arch">
+        <li><b>畫面</b><div><span>View<small>3D 場景、清單、地圖、表單</small></span></div></li>
+        <li class="via">使用者操作往下傳，資料往上更新畫面</li>
+        <li><b>流程</b><div><span>Controller<small>接收操作，決定更新什麼</small></span></div></li>
+        <li class="via">呼叫方法</li>
+        <li><b>資料與規則</b><div><span>Model<small>篩選、試算、紀錄統計</small></span><span>ApiClient<small>共用的連線類別</small></span></div></li>
+        <li class="via">讀取與儲存</li>
+        <li><b>來源</b><div><span>靜態資料<small>症狀、補助</small></span><span>localStorage<small>寶寶紀錄</small></span><span>後端 API<small>回報、投稿</small></span></div></li>
+      </ol>
+    <h2>程式碼從哪裡看</h2>
+    <ul class="files">
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/controllers/symptomController.js">symptomController.js</a><span>從這裡開始：接收點選，更新資料和畫面</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/models/symptomModel.js">symptomModel.js</a><span>症狀篩選與早產兒比較的規則</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/views/babyMesh.js">babyMesh.js</a><span>用基本形狀拼出 3D 寶寶</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/views/sceneView.js">sceneView.js</a><span>3D 場景與點選部位</span></li>
+    </ul>
+    <p class="next"><a href="#work">回作品列表</a><a href="#work-eye">下一件：ROP 3D 眼球模型</a></p>
+  </div>
+</section>
+
+<section class="view item" id="work-api" data-title="衛教內容後端與管理後台" data-nav="work">
+  <div class="wrap">
+    <p class="crumb"><a href="#work">作品</a><span aria-hidden="true">／</span>衛教內容後端與管理後台</p>
+    <div class="intro">
+      <div>
+        <h1>衛教內容後端與管理後台</h1>
+        <p class="lead">讓家長和醫護人員投稿，管理員審核後才公開。部署在 Azure App Service，資料放在 Azure SQL。</p>
+        <ul>
+          <li>內容分成草稿、已發布、已下架，前台只看得到已發布的</li>
+          <li>兩位管理員同時修改時，不會互相覆蓋</li>
+          <li>後台要登入，投稿有次數限制，沒列出的網址一律拒絕</li>
+        </ul>
+        <dl>
+          <div><dt>技術</dt><dd>Java 21、Spring Boot、Azure SQL</dd></div>
+          <div><dt>程式撰寫</dt><dd>Claude（AI）</dd></div>
+          <div data-row><dt>我負責</dt><dd data-f="roleApi" data-label="你在後端做了哪些部分"></dd></div>
+        </dl>
+        <p class="acts"><a class="btn" href="https://github.com/zyl666777/baby_system/tree/main/baby-symptom/baby-symptom-api">看程式碼</a></p>
+        <p class="small">畫面為測試資料。後台需要登入，沒有公開展示。</p>
+      </div>
+      <img class="shot" src="img/admin.webp" width="1200" height="750" alt="管理後台畫面：左邊是症狀清單，右邊是編輯表單">
+    </div>
+    <h2>這件作品的架構</h2>
+      <ol class="arch">
+        <li><b>安全</b><div><span>Spring Security<small>登入、權限、CSRF、CORS</small></span></div></li>
+        <li class="via">通過檢查的請求</li>
+        <li><b>Controller</b><div><span>Public<small>症狀</small></span><span>Knowledge<small>知識</small></span><span>Feedback<small>回報</small></span><span>Admin<small>後台</small></span></div></li>
+        <li class="via">驗證過的資料</li>
+        <li><b>Service</b><div><span>SymptomService</span><span>KnowledgeService</span><span>FeedbackService</span><span>AuditService<small>操作紀錄</small></span></div></li>
+        <li class="via">JPA</li>
+        <li><b>Repository</b><div><span>Symptom</span><span>Knowledge</span><span>Feedback</span><span>AuditLog</span></div></li>
+        <li class="via">Flyway 管理資料表版本</li>
+        <li><b>資料庫</b><div><span>Azure SQL</span></div></li>
+      </ol>
+    <h2>程式碼從哪裡看</h2>
+    <ul class="files">
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/baby-symptom/baby-symptom-api/src/main/java/com/babysymptom/knowledge/KnowledgeController.java">KnowledgeController.java</a><span>從這裡開始：衛教知識的 API 入口</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/baby-symptom/baby-symptom-api/src/main/java/com/babysymptom/knowledge/KnowledgeService.java">KnowledgeService.java</a><span>投稿驗證、次數限制與審核</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/baby-symptom/baby-symptom-api/src/main/java/com/babysymptom/security/SecurityConfig.java">SecurityConfig.java</a><span>哪些網址公開、哪些要登入</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/tree/main/baby-symptom/baby-symptom-api/src/main/resources/db/sqlserver">db/sqlserver</a><span>Azure SQL 的資料表，依版本執行</span></li>
+    </ul>
+    <p class="next"><a href="#work">回作品列表</a><a href="#work-clinic">下一件：台灣健保診所地圖</a></p>
+  </div>
+</section>
+
+<section class="view item" id="work-azure" data-title="雲端部署紀錄" data-nav="work">
+  <div class="wrap">
+    <p class="crumb"><a href="#work">作品</a><span aria-hidden="true">／</span>雲端部署紀錄</p>
+    <h1>雲端部署紀錄</h1>
+    <p class="lead">2026 年 12 月，把寶寶衛教網站的後端和資料庫架上 Azure 免費方案，讓 GitHub Pages 上的網站能讀到雲端資料。</p>
+    <div class="intro split">
+      <div>
+        <h2>我做的</h2>
+        <ul>
+          <li>選擇用 Azure SQL，因為內容不常更新，免費額度夠用</li>
+          <li>註冊 Azure，建立資源群組、資料庫和 Web App</li>
+          <li>設定資料庫防火牆，自己輸入 9 個環境變數和密碼</li>
+          <li>安裝 JDK 和 Azure CLI，登入 Azure</li>
+          <li>設定 GitHub 變數、修改發布流程並推送上線</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Claude（AI）做的</h2>
+        <ul>
+          <li>把後端改成支援 Azure SQL，並改寫建表的 SQL</li>
+          <li>引導設定步驟，說明每個選項的影響</li>
+          <li>打包、跑測試，上傳到 Web App</li>
+          <li>找出發布失敗的原因，檢查上線結果</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>部署架構</h2>
+    <ol class="arch">
+      <li><b>前端</b><div><span>GitHub Pages<small>GitHub Actions 自動打包發布</small></span></div></li>
+      <li class="via">HTTPS，只開放指定網站呼叫</li>
+      <li><b>後端</b><div><span>Azure App Service<small>免費 F1，Linux，Java 21</small></span><span>環境變數<small>密碼只放在這裡</small></span></div></li>
+      <li class="via">加密連線，防火牆只開放 Azure 服務</li>
+      <li><b>資料庫</b><div><span>Azure SQL<small>免費方案，額度用完自動暫停</small></span></div></li>
+    </ol>
+
+    <h2>設定時的考量</h2>
+    <div class="notes">
+      <div><h3>費用</h3><p>關閉超額計費，額度用完就暫停到下個月。免費額度算的是資料庫醒著的時間，每月約 55 小時，所以後端閒置約一分鐘就會中斷連線，讓資料庫休眠。</p></div>
+      <div><h3>密碼</h3><p>密碼不寫進程式，也不放上 GitHub。少了必要的密碼設定，後端會直接啟動失敗，避免用預設密碼上線。</p></div>
+      <div><h3>權限</h3><p>訪客只能讀已發布的內容。後台要登入，沒登入時會被擋下，沒列出的網址一律拒絕。</p></div>
+    </div>
+
+    <h2>遇到的問題</h2>
+    <dl class="log">
+      <div><dt>註冊後找不到訂用帳戶</dt><dd>原因是入口網站停在另一個目錄。切換到自己的目錄後，就看到使用中的訂用帳戶。</dd></div>
+      <div><dt>網站發布失敗</dt><dd>從 GitHub Actions 的紀錄看到找不到打包結果。原因有兩個：發布流程少了打包指令，<code>.gitignore</code> 也誤擋了一個程式檔。補上後發布成功。</dd></div>
+      <div><dt>第一次開啟很慢</dt><dd>資料庫休眠後要約一分鐘才會醒。後端會在這段時間自動重試，前端連不到時先顯示內建的症狀資料。</dd></div>
+    </dl>
+
+    <h2>結果</h2>
+    <p class="lead">線上網站讀得到 Azure 的 19 筆症狀資料，回報和投稿也能送到後端。</p>
+    <p class="acts"><a class="btn" href="https://zyl666777.github.io/baby_system/">打開網站</a><a class="btn line" href="#system">看系統架構</a></p>
+    <h2>程式碼從哪裡看</h2>
+    <ul class="files">
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/baby-symptom/baby-symptom-api/AZURE.md">AZURE.md</a><span>從這裡開始：上架步驟與免費額度說明</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/baby-symptom/baby-symptom-api/src/main/resources/application-azure.properties">application-azure.properties</a><span>雲端設定，密碼只從環境變數讀取</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/.github/workflows/deploy-pages.yml">deploy-pages.yml</a><span>前端自動打包與發布</span></li>
+    </ul>
+    <p class="next"><a href="#work">回作品列表</a><a href="#work-api">下一件：衛教內容後端與管理後台</a></p>
+  </div>
+</section>
+
+<section class="view item" id="work-eye" data-title="ROP 3D 眼球模型" data-nav="work">
+  <div class="wrap">
+    <p class="crumb"><a href="#work">作品</a><span aria-hidden="true">／</span>ROP 3D 眼球模型</p>
+    <div class="intro">
+      <div>
+        <h1>ROP 3D 眼球模型</h1>
+        <p class="lead">早產兒視網膜病變（ROP）很難用文字說明。這個模型可以旋轉、縮放，切換正常和第 1 到第 3 期，看血管長到哪裡。</p>
+        <ul>
+          <li>每個部位都有繁體中文標註，可以開關</li>
+          <li>能圈出病變位置，也能打開 Plus 病變看血管變化</li>
+          <li>右側說明會跟著選的分期更換</li>
+        </ul>
+        <dl>
+          <div><dt>技術</dt><dd>Three.js、JavaScript</dd></div>
+          <div><dt>程式撰寫</dt><dd>Claude（AI）</dd></div>
+          <div data-row><dt>我負責</dt><dd data-f="roleEye" data-label="你在這個模型做了哪些部分"></dd></div>
+        </dl>
+        <p class="acts"><a class="btn" href="https://zyl666777.github.io/baby_system/rop.html">打開模型</a></p>
+      </div>
+      <img class="shot" src="img/rop.webp" width="1200" height="626" alt="ROP 模型頁面：左邊是有標註的眼球剖面，右邊可以切換分期">
+    </div>
+    <h2>這件作品的架構</h2>
+      <ol class="arch">
+        <li><b>畫面</b><div><span>眼球場景<small>Three.js 模型與標註</small></span><span>說明面板<small>分期文字</small></span></div></li>
+        <li class="via">選擇分期或開關</li>
+        <li><b>流程</b><div><span>RopController</span></div></li>
+        <li class="via">取得該期內容</li>
+        <li><b>資料</b><div><span>ropStages<small>各分期的說明</small></span></div></li>
+      </ol>
+    <h2>程式碼從哪裡看</h2>
+    <ul class="files">
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/controllers/ropController.js">ropController.js</a><span>從這裡開始：切換分期與開關</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/views/rop/eyeView.js">eyeView.js</a><span>3D 眼球、血管與標註</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/data/ropStages.js">ropStages.js</a><span>各分期的說明文字</span></li>
+    </ul>
+    <p class="next"><a href="#work">回作品列表</a><a href="#work-azure">下一件：雲端部署紀錄</a></p>
+  </div>
+</section>
+
+<section class="view item" id="work-age" data-title="早產兒矯正年齡助理" data-nav="work">
+  <div class="wrap">
+    <p class="crumb"><a href="#work">作品</a><span aria-hidden="true">／</span>早產兒矯正年齡助理</p>
+    <div class="intro">
+      <div>
+        <h1>早產兒矯正年齡助理</h1>
+        <p class="lead">輸入出生日期和週數，算出矯正年齡。後端可串接 Claude API 判讀家長的口語，連不上時改用規則判斷。</p>
+        <ul>
+          <li>先用規則檢查危險徵兆，直接顯示就醫提醒</li>
+          <li>Claude 只判斷家長在問什麼，不負責寫答案</li>
+          <li>金鑰只放在後端，並限制每天的使用次數</li>
+        </ul>
+        <dl>
+          <div><dt>技術</dt><dd>Claude API、Spring Boot</dd></div>
+          <div><dt>程式撰寫</dt><dd>Claude（AI）</dd></div>
+          <div data-row><dt>我負責</dt><dd data-f="roleAge" data-label="你在這個助理做了哪些部分"></dd></div>
+        </dl>
+        <p class="acts"><a class="btn" href="https://zyl666777.github.io/baby_system/assistant.html">試用示範版</a></p>
+        <p class="small">示範版，計算方式還沒經醫護人員審閱。</p>
+      </div>
+      <img class="shot" src="img/assistant.webp" width="980" height="545" alt="助理畫面：輸入 28 週出生、2026 年 9 月 1 日生，回答矯正年齡 1 個月又 5 天">
+    </div>
+    <h2>這件作品的架構</h2>
+      <ol class="arch">
+        <li><b>前端</b><div><span>危險徵兆檢查<small>先攔下來</small></span><span>矯正年齡計算</span><span>規則版判讀<small>備援</small></span></div></li>
+        <li class="via">一般問題才送出</li>
+        <li><b>Controller</b><div><span>AssistantController</span></div></li>
+        <li class="via">檢查長度與次數</li>
+        <li><b>Service</b><div><span>AssistantService<small>次數限制</small></span><span>QuestionReader<small>介面</small></span></div></li>
+        <li class="via">有設定金鑰時才呼叫</li>
+        <li><b>外部服務</b><div><span>Claude API<small>只回傳分類結果</small></span></div></li>
+      </ol>
+    <h2>RAG 的檢索部分</h2>
+    <p class="lead">除了矯正年齡，也做了衛教問答：先從 21 題有出處的資料找出最相關的一題，再顯示原文和來源。內容等醫護人員審閱，所以線上版目前關閉。</p>
+    <dl class="log">
+      <div><dt>怎麼找</dt><dd>用 BM25 關鍵字檢索，並把口語換成資料裡的寫法。分數不夠就說不知道，不硬答。</dd></div>
+      <div><dt>怎麼測</dt><dd>最後一輪用沒看過的 49 題測試，答對 33 題，最弱的是口語問法；14 題危險徵兆只認出 8 題。題目和答案都由 Claude 準備。</dd></div>
+      <div><dt>怎麼改</dt><dd>答錯的題目都補上規則，並加上可以串接 Claude API 判讀口語的後端。</dd></div>
+      <div><dt>還沒做</dt><dd>向量搜尋，以及由模型依資料產生回答。目前直接顯示原文，避免衛教內容被改寫。</dd></div>
+    </dl>
+    <h2>程式碼從哪裡看</h2>
+    <ul class="files">
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/models/assistant/correctedAge.js">correctedAge.js</a><span>從這裡開始：矯正年齡怎麼算</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/models/assistant/safety.js">safety.js</a><span>危險徵兆檢查</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/src/models/assistant/retriever.js">retriever.js</a><span>衛教資料的檢索與計分</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/baby-symptom/baby-symptom-api/src/main/java/com/babysymptom/assistant/ClaudeQuestionReader.java">ClaudeQuestionReader.java</a><span>呼叫 Claude API 判讀問題</span></li>
+      <li><a href="https://github.com/zyl666777/baby_system/blob/main/scripts/assistant-eval/questions.json">questions.json</a><span>測試用題庫</span></li>
+    </ul>
+    <p class="next"><a href="#work">回作品列表</a><a href="#work-site">下一件：寶寶症狀 3D 圖解</a></p>
+  </div>
+</section>
+
+<section class="view item" id="work-clinic" data-title="台灣健保診所地圖" data-nav="work">
+  <div class="wrap">
+    <p class="crumb"><a href="#work">作品</a><span aria-hidden="true">／</span>台灣健保診所地圖</p>
+    <div class="intro">
+      <div>
+        <h1>台灣健保診所地圖</h1>
+        <p class="lead">用手機定位找最近的診所，也能依縣市、科別和看診時段篩選。資料來自健保署開放資料，共 21,854 家。</p>
+        <ul>
+          <li>可以搜尋名稱、地址、科別或電話</li>
+          <li>收藏的診所存在網址裡，加入書籤就能保留</li>
+          <li>統計頁列出各縣市的診所家數</li>
+        </ul>
+        <dl>
+          <div><dt>技術</dt><dd>Python、Streamlit、pandas</dd></div>
+          <div><dt>程式撰寫</dt><dd>目前的版本由 Claude（AI）重做</dd></div>
+          <div data-row><dt>我負責</dt><dd data-f="roleClinic" data-label="你在這個地圖做了哪些部分"></dd></div>
+        </dl>
+        <p class="acts"><a class="btn" href="https://clinic11312-erxoou4mc2qctdgpyvwfmd.streamlit.app/">打開地圖</a><a class="btn line" href="https://github.com/zyl666777/clinic11312">看程式碼</a></p>
+        <p class="small">診所資料約為 2024 年 11 月的版本。地圖 © OpenStreetMap contributors。</p>
+      </div>
+      <img class="shot" src="img/clinic.webp" width="1100" height="790" alt="地圖上用圓點和數字標出附近診所的數量">
+    </div>
+    <h2>這件作品的架構</h2>
+      <ol class="arch">
+        <li><b>畫面</b><div><span>Streamlit<small>搜尋、清單、統計</small></span><span>Folium<small>地圖與群集</small></span></div></li>
+        <li class="via">篩選條件</li>
+        <li><b>資料處理</b><div><span>clinic_data<small>整理、搜尋、算距離</small></span></div></li>
+        <li class="via">pandas 讀取</li>
+        <li><b>資料</b><div><span>健保署 CSV<small>診所名單</small></span><span>OpenStreetMap<small>補座標</small></span></div></li>
+      </ol>
+    <h2>程式碼從哪裡看</h2>
+    <ul class="files">
+      <li><a href="https://github.com/zyl666777/clinic11312/blob/main/clinic_app.py">clinic_app.py</a><span>從這裡開始：網站畫面</span></li>
+      <li><a href="https://github.com/zyl666777/clinic11312/blob/main/clinic_data.py">clinic_data.py</a><span>資料整理、搜尋與距離計算</span></li>
+      <li><a href="https://github.com/zyl666777/clinic11312/blob/main/tests/test_clinic_data.py">test_clinic_data.py</a><span>自動測試</span></li>
+    </ul>
+    <p class="next"><a href="#work">回作品列表</a><a href="#work-receipt">下一件：捐款收據工具</a></p>
+  </div>
+</section>
+
+<section class="view item" id="work-receipt" data-title="捐款收據工具" data-nav="work">
+  <div class="wrap">
+    <p class="crumb"><a href="#work">作品</a><span aria-hidden="true">／</span>捐款收據工具</p>
+    <div class="intro">
+      <div>
+        <h1>捐款收據工具</h1>
+        <p class="lead">匯入捐款名單，先檢查編號和金額有沒有問題，再一次產生整批收據 PDF，並記錄哪些已經寄出。</p>
+        <ul>
+          <li>有問題的資料會標出來，修正前不能產生收據</li>
+          <li>PDF 在瀏覽器裡產生</li>
+          <li>資料庫只存收據編號和寄送狀態，不存姓名和金額</li>
+        </ul>
+        <dl>
+          <div><dt>技術</dt><dd>Java 21、Spring Boot、JavaScript</dd></div>
+          <div><dt>程式撰寫</dt><dd>Claude（AI）</dd></div>
+          <div data-row><dt>我負責</dt><dd data-f="roleReceipt" data-label="你在這個工具做了哪些部分"></dd></div>
+        </dl>
+        <p class="small">畫面全是假資料。這是內部工具，沒有公開網址。</p>
+      </div>
+      <img class="shot" src="img/receipt.webp" width="730" height="525" alt="收據清單畫面，標出可以產生、編號重複和金額不正確的資料">
+    </div>
+    <h2>這件作品的架構</h2>
+      <ol class="arch">
+        <li><b>瀏覽器</b><div><span>讀取名單</span><span>檢查資料</span><span>產生 PDF<small>jsPDF</small></span></div></li>
+        <li class="via">只送收據編號和狀態</li>
+        <li><b>安全</b><div><span>Spring Security<small>登入、錯誤次數限制</small></span></div></li>
+        <li class="via">登入後才能使用</li>
+        <li><b>後端</b><div><span>ReceiptController</span><span>ReceiptLog<small>寄送紀錄</small></span></div></li>
+        <li class="via">SQL</li>
+        <li><b>資料庫</b><div><span>Azure SQL</span></div></li>
+      </ol>
+    <p class="next"><a href="#work">回作品列表</a><a href="#work-age">下一件：早產兒矯正年齡助理</a></p>
+  </div>
+</section>
+
+<section class="view" id="skill" data-title="專長">
+  <div class="wrap">
+    <h1>專長</h1>
+    <p class="lead">依職務整理，每一項都可以點進去看對應的作品。程式由 Claude 撰寫，我負責的部分寫在各作品頁。</p>
+    <div class="jobs">
+      <section><h2>系統工程師</h2><p>雲端環境、部署與故障排除</p><ul><li>建立 Azure SQL 和 App Service，設定防火牆與環境變數<a href="#work-azure">雲端部署紀錄</a></li><li>記錄網站發布失敗的原因和修正方式<a href="#work-azure">遇到的問題</a></li></ul></section>
+      <section><h2>MIS</h2><p>把人工流程改成工具，管理帳號與資料</p><ul><li>把 Excel 收據流程改成可以檢查、批次產生 PDF 的工具<a href="#work-receipt">捐款收據工具</a></li><li>後台有登入、權限和操作紀錄<a href="#work-api">管理後台</a></li></ul></section>
+      <section><h2>系統架構</h2><p>從使用者到資料庫的分層規劃</p><ul><li>前後端分開部署，六層架構用 JSON 溝通<a href="#system">系統架構圖</a></li><li>外部服務用介面隔開，沒開啟時網站照常運作<a href="#code">程式結構</a></li></ul></section>
+      <section><h2>軟體工程師</h2><p>Java、JavaScript、SQL</p><ul><li>Spring Boot 分層後端，資料表用 Flyway 管理版本<a href="#work-api">衛教內容後端</a></li><li>前端用原生 JavaScript 的 class 寫成 MVC<a href="#work-site">寶寶症狀 3D 圖解</a></li></ul></section>
+      <section><h2>AI 與 RAG</h2><p>串接語言模型、檢索與測試</p><ul><li>後端可串接 Claude API，模型只負責判讀，不寫衛教答案<a href="#work-age">矯正年齡助理</a></li><li>檢索有出處的資料，並用題庫測試<a href="#work-age">RAG 的檢索部分</a></li></ul></section>
+      <section><h2>Python 與資料</h2><p>整理開放資料，做成查詢與統計</p><ul><li>用 pandas 整理 21,854 家診所，補上座標並做成地圖<a href="#work-clinic">診所地圖</a></li><li>機器學習正在規劃，題目是投稿分類<a href="#study">接下來要做的</a></li></ul></section>
+    </div>
+    <div class="hard" data-row>
+      <h2>硬體</h2>
+      <p data-f="hardware" data-label="做過的硬體工作，例如組裝電腦、裝系統、換零件、設定印表機或網路"></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="system" data-title="系統架構">
+  <div class="wrap">
+    <h1>系統架構</h1>
+    <p class="lead">寶寶衛教系統從畫面到資料庫分成六層。衛教網站和後端分開部署，用 JSON 溝通。</p>
+      <ol class="arch">
+        <li><b>使用者</b><div><span>家長<small>看衛教、記錄、回報</small></span><span>醫護人員<small>投稿知識</small></span><span>管理員<small>審核內容</small></span></div></li>
+        <li class="via">瀏覽器開啟網頁</li>
+        <li><b>前端</b><div><span>衛教網站<small>GitHub Pages，Vite 打包</small></span><span>管理後台<small>由後端提供，需登入</small></span></div></li>
+        <li class="via">HTTPS，JSON</li>
+        <li><b>安全</b><div><span>Spring Security<small>後台要 ADMIN 權限</small></span><span>CORS<small>限制可呼叫的網站</small></span><span>次數限制<small>回報、投稿、助理</small></span></div></li>
+        <li class="via">通過檢查的請求</li>
+        <li><b>Controller</b><div><span>症狀</span><span>衛教知識</span><span>使用者回報</span><span>矯正年齡助理</span><span>後台管理</span></div></li>
+        <li class="via">驗證過的資料</li>
+        <li><b>Service</b><div><span>SymptomService</span><span>KnowledgeService</span><span>FeedbackService</span><span>AssistantService<small>不使用資料庫</small></span><span>AuditService</span></div></li>
+        <li class="via">JPA Repository</li>
+        <li><b>資料庫</b><div><span>Azure SQL<small>症狀、知識、回報、操作紀錄</small></span></div></li>
+      </ol>
+    <div class="notes">
+      <div><h2>外部服務</h2><p>助理的 Service 可呼叫 Claude API 判讀口語；回報的 Service 可推播 LINE 通知管理員。兩者都要設定金鑰才會啟用，沒開時網站照常運作。</p></div>
+      <div><h2>部署</h2><p>前端推送到 GitHub 後，由 GitHub Actions 打包發布。後端是 Spring Boot jar，放在 Azure App Service。<a href="#work-azure">看部署紀錄</a></p></div>
+      <div><h2>資料表版本</h2><p>Flyway 依序執行 SQL 檔。本機用 H2，線上用 Azure SQL，各有一套對應的檔案。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="code" data-title="程式" data-nav="skill">
+  <div class="wrap">
+    <p class="crumb"><a href="#skill">專長</a><span aria-hidden="true">／</span>程式</p>
+    <h1>作品裡的程式怎麼寫</h1>
+    <p class="lead">這些程式由 Claude 撰寫。這裡整理作品用到的結構和技術。</p>
+    <div class="two">
+      <div>
+        <h3>用介面隔開外部服務</h3>
+        <p>助理的服務層只認得這個介面。要換成別的模型，改實作就好，其他程式不用動。</p>
+        <pre tabindex="0" aria-label="Java 程式片段"><code>public interface QuestionReader {
+    QuestionReading read(String question,
+                         String previousArticle,
+                         LocalDate today);
+}
+
+public class ClaudeQuestionReader
+        implements QuestionReader { … }</code></pre>
+      </div>
+      <div>
+        <h3>用繼承共用連線程式</h3>
+        <p>前端連後端的類別都繼承 ApiClient，私有欄位用 # 封裝，外面改不到。</p>
+        <pre tabindex="0" aria-label="JavaScript 程式片段"><code>export class QuestionReader extends ApiClient {
+  #on;
+  #pausedUntil = 0;
+
+  get enabled() {
+    return super.enabled &amp;&amp; this.#on;
+  }
+}</code></pre>
+      </div>
+    </div>
+    <dl class="skills">
+      <div><dt>Java</dt><dd>Spring Boot 分成 Controller、Service、Repository 三層</dd></div>
+      <div><dt>JavaScript</dt><dd>原生 ES Modules，用 class 寫 MVC</dd></div>
+      <div><dt>SQL</dt><dd>用 Flyway 管理資料表版本，支援 Azure SQL</dd></div>
+      <div><dt>Python</dt><dd>用 pandas 整理開放資料，Streamlit 做成網站</dd></div>
+      <div><dt>CSS</dt><dd>Grid 響應式版面，紀錄卡有列印專用樣式</dd></div>
+      <div><dt>部署</dt><dd>GitHub Actions 自動發布前端，後端放在 Azure</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="view" id="study" data-title="學習紀錄">
+  <div class="wrap">
+    <h1>學習紀錄</h1>
+    <p class="lead">正在準備 CompTIA Security+（<span id="exam"></span>），一邊讀網路與資訊安全，一邊用自己的專案練習。目前還沒取得證照。</p>
+    <h2>考試範圍與占比</h2>
+    <ul class="scope" id="scope"></ul>
+    <h2>用專案練習過的</h2>
+    <dl class="log">
+      <div><dt>防火牆</dt><dd>設定 Azure SQL 防火牆，只允許選取的網路和 Azure 服務連線。</dd></div>
+      <div><dt>密碼管理</dt><dd>資料庫和後台使用不同密碼，存在雲端環境變數，不寫進程式。</dd></div>
+    </dl>
+    <p class="acts"><a class="btn line" href="#work-azure">看雲端部署紀錄</a></p>
+    <h2>接下來要做的</h2>
+    <dl class="log">
+      <div><dt>投稿分類模型</dt><dd>用 Python 和 PyTorch 判斷投稿是不是垃圾內容、屬於哪一類，並和 TF-IDF 加邏輯迴歸比較。後端的接口已經留好，模型還沒訓練。</dd></div>
+      <div><dt>RAG 向量搜尋</dt><dd>用同一份題庫，比較向量搜尋和目前的關鍵字檢索。</dd></div>
+    </dl>
+    <div id="records" data-row>
+      <h2>筆記</h2>
+      <dl class="log" id="notes"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="about" data-title="關於我">
+  <div class="wrap">
+    <h1>關於我</h1>
+    <p class="lead" data-row data-f="intro" data-label="兩三句自我介紹，可以寫為什麼做衛教網站"></p>
+    <dl>
+      <div data-row><dt>應徵職務</dt><dd data-f="target" data-label="想應徵的職務"></dd></div>
+      <div data-row><dt>學歷</dt><dd data-f="education" data-label="學校、科系、畢業年份"></dd></div>
+      <div data-row><dt>經歷</dt><dd data-f="experience" data-label="工作或實習經歷"></dd></div>
+      <div data-row><dt>Email</dt><dd data-f="email" data-label="求職用信箱"></dd></div>
+      <div data-row><dt>GitHub</dt><dd data-f="github" data-label="GitHub 網址"></dd></div>
+      <div data-row><dt>履歷</dt><dd data-f="resume" data-label="履歷連結或 PDF"></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<script src="profile.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
