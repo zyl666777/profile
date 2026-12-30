@@ -76,7 +76,7 @@ h1:focus{outline:none}
 .list img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;background:var(--tint)}
 .list img[src*=baby]{object-fit:contain;padding:12px}
 .list img[src*=assistant]{object-position:0 0}
-.list h2{font-size:19px;margin-top:14px}.list a:hover h2{color:var(--blue);text-decoration:underline}
+.list h3{font-size:19px;margin-top:14px}.list a:hover h3{color:var(--blue);text-decoration:underline}
 .list small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
 .crumb{color:var(--soft);font-size:15px;margin-bottom:20px}.crumb a{color:var(--blue)}
 .intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
@@ -122,3 +122,30 @@ h1:focus{outline:none}
 .jobs ul{list-style:none;padding:0;margin-top:10px}.jobs li{margin-top:10px}
 .jobs a{display:block;width:fit-content;color:var(--blue);font-weight:500;padding-block:4px}
 @media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+
+#work .wrap>h2{font-size:22px;margin-top:32px}#work .wrap>h2.more{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+#work .list{margin-top:18px}
+.lead3 .acts{margin-top:14px;gap:10px}.lead3 .btn{padding:0 16px}.lead3 .btn:not(.line):hover{color:#fff}
+.lead3 li{display:flex;flex-direction:column}.lead3 .acts{margin-top:auto;padding-top:14px}
+.lead3 .btn{display:inline-grid}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px;align-items:start}
+.shots figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
+
+.feats{list-style:none;padding:0;margin-top:18px;display:grid;gap:44px}
+.feats li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:center}
+.feats h3{font-size:22px}.feats h3 a{text-decoration:none}.feats h3 a:hover{color:var(--blue);text-decoration:underline}
+.feats p{margin-top:8px}.feats .small{margin-top:6px}.feats small{display:block;color:var(--soft);font-size:14px;margin-top:10px}.feats .acts{margin-top:18px}
+video.shot{display:block;width:100%;height:auto;aspect-ratio:1.6;background:var(--tint)}
+.flow{display:flex;align-items:center;margin-top:20px;padding:26px;background:var(--tint);border:1px solid var(--line);border-radius:4px}
+.flow span{flex:1 1 0;background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px;font-weight:700;text-align:center}
+.flow small{display:block;color:var(--soft);font-size:14px;font-weight:400;line-height:1.5}
+.flow i{position:relative;flex:0 0 56px;height:2px;background:#aab6c3}
+.flow i::after{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--blue);animation:go 2.4s ease-in-out infinite alternate}
+.flow i:nth-of-type(2)::after{animation-delay:.4s}.flow i:nth-of-type(3)::after{animation-delay:.8s}
+@keyframes go{to{left:calc(100% - 10px)}}
+@media(max-width:760px){.feats li{grid-template-columns:minmax(0,1fr);gap:16px}
+.flow{flex-direction:column;align-items:stretch;padding:16px}.flow span{flex:none}.flow i{flex:0 0 34px;width:2px;height:34px;align-self:center}
+.flow i::after{left:-4px;top:0;animation-name:down}}
+@keyframes down{to{top:calc(100% - 10px)}}
+@media(prefers-reduced-motion:reduce){.flow i::after{animation:none;left:calc(50% - 5px)}}

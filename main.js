@@ -12,7 +12,7 @@
     } else if (SHOW_BLANKS) {
       el.textContent = '待填：' + el.dataset.label;
       el.classList.add('blank');
-    } else (el.closest('[data-row]') ?? el).hidden = true;
+    } else if (key !== 'name') (el.closest('[data-row]') ?? el).hidden = true; // 沒填名字時顯示「作品集」
   }
 
   // 學習紀錄
@@ -36,6 +36,23 @@
   if (!NOTES.length) {
     if (SHOW_BLANKS) document.getElementById('notes').replaceWith(Object.assign(make('p', '待填：第一篇學習筆記'), { className: 'blank' }));
     else document.getElementById('records').hidden = true;
+  }
+
+  // 影片捲到畫面裡才播放，離開就暫停。使用者自己按暫停後不再自動播放；系統設定減少動態時，由使用者按播放
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new Map();
+    const watch = new IntersectionObserver(list => {
+      for (const { target: v, isIntersecting } of list) {
+        seen.set(v, isIntersecting);
+        if (!isIntersecting) v.pause();
+        else if (!v.dataset.stopped) v.play().catch(() => {});
+      }
+    }, { threshold: 0.5 });
+    for (const v of document.querySelectorAll('video')) {
+      watch.observe(v);
+      v.addEventListener('pause', () => { if (seen.get(v) && !v.closest('[hidden]') && !document.hidden) v.dataset.stopped = '1'; });
+      v.addEventListener('play', () => delete v.dataset.stopped);
+    }
   }
 
   // 換頁：依網址 # 後面的名稱，只顯示對應的那一頁
